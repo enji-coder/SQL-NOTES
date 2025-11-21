@@ -1,0 +1,235 @@
+
+  SQL Full Topics List (Beginner → Advanced)
+
+ 1. SQL Basics
+
+* What is SQL?
+* SQL vs MySQL vs PostgreSQL vs SQL Server
+* Types of SQL Commands
+
+  * DDL (CREATE, DROP, ALTER…)
+  * DML (INSERT, UPDATE, DELETE)
+  * DQL (SELECT)
+  * TCL (COMMIT, ROLLBACK, SAVEPOINT)
+  * DCL (GRANT, REVOKE)
+* SQL Data Types
+* Creating Databases & Tables
+
+---
+
+ 2. SELECT Queries
+
+* SELECT syntax
+* WHERE clause
+* ORDER BY
+* DISTINCT keyword
+* LIMIT / TOP
+* Aliases (AS)
+* Arithmetic & logical operators
+
+---
+
+ 3. SQL Functions
+
+ A. String Functions
+
+* LOWER, UPPER
+* SUBSTRING, LENGTH
+* REPLACE
+* CONCAT
+* TRIM, LTRIM, RTRIM
+
+ B. Numeric Functions
+
+* ABS, ROUND, CEIL, FLOOR
+* MOD
+
+ C. Date & Time Functions
+
+* NOW(), CURDATE(), DATE_ADD(), DATE_SUB()
+* DATEDIFF, YEAR, MONTH, DAY
+
+ D. Aggregate Functions
+
+* COUNT, SUM, AVG, MIN, MAX
+* GROUP BY
+* HAVING
+
+---
+
+ 4. SQL Constraints
+
+* PRIMARY KEY
+* FOREIGN KEY
+* UNIQUE
+* NOT NULL
+* DEFAULT
+* CHECK
+* Composite Keys
+
+---
+
+ 5. Joins (Very Important)
+
+* INNER JOIN
+* LEFT JOIN
+* RIGHT JOIN
+* FULL JOIN
+* SELF JOIN
+* CROSS JOIN
+* NATURAL JOIN (optional)
+
+---
+
+ 6. Subqueries
+
+* Single-row subquery
+* Multi-row subquery
+* Nested subqueries
+* Subquery with EXISTS / NOT EXISTS
+* Subquery with IN / NOT IN
+
+---
+
+ 7. Set Operators
+
+* UNION
+* UNION ALL
+* INTERSECT
+* EXCEPT / MINUS
+
+---
+
+ 8. Views
+
+* Creating a view
+* Updating a view
+* Dropping a view
+* Materialized views (Oracle/PostgreSQL)
+
+---
+
+ 9. Indexing
+
+* What is index?
+* Clustered index
+* Non-clustered index
+* Composite index
+* Advantages & disadvantages
+
+---
+
+ 10. Stored Procedures
+
+* Creating procedures
+* IN, OUT parameters
+* Calling procedures
+
+---
+
+ 11. Functions
+
+* User-defined functions (UDF)
+* Scalar functions
+* Table-valued functions
+
+---
+
+ 12. Triggers
+
+* BEFORE Trigger
+* AFTER Trigger
+* INSERT, UPDATE, DELETE triggers
+* Use cases
+
+---
+
+ 13. Transactions
+
+* START TRANSACTION / BEGIN
+* COMMIT
+* ROLLBACK
+* SAVEPOINT
+* ACID Properties
+
+---
+
+ 14. Normalization
+
+* What is normalization?
+* 1NF, 2NF, 3NF
+* BCNF
+* Denormalization
+
+---
+
+ 15. Keys & Relationships
+
+* Primary, Foreign, Unique, Composite
+* One-to-One
+* One-to-Many
+* Many-to-Many
+
+---
+
+ 16. Database Design Concepts
+
+* ER Diagrams
+* Entities, Attributes
+* Cardinality
+* Surrogate key vs Natural key
+
+---
+
+ 17. Advanced SQL
+
+* Window Functions
+
+  * ROW_NUMBER()
+  * RANK(), DENSE_RANK()
+  * LAG(), LEAD()
+  * OVER() Partitioning
+* CTE (WITH clause)
+* Recursive CTE
+* Pivot / Unpivot
+* Query Optimization
+* Execution Plan
+
+---
+
+ 18. SQL for Data Analysis
+
+* Analytical functions
+* Grouping sets
+* Cube & Rollup
+* Working with large datasets
+
+---
+
+ 19. NoSQL vs SQL Concepts
+
+* Differences
+* When to use what
+* Key-value, document DBs
+
+---
+
+ 20. Real-World SQL
+
+* Pagination queries
+* Searching queries
+* CRUD operations
+* E-commerce database examples
+* Employee-management database examples
+
+---
+
+ 🎯 Want me to convert this into:
+
+✔ Detailed Notes
+✔ MCQs
+✔ 100+ Practice Queries
+✔ One-by-one teaching
+✔ Interview questions with answers
+
+Just tell me!

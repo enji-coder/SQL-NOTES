@@ -18,7 +18,7 @@ SQL works on RDBMS like:
     Oracle
     SQL Server
     SQLite
-
+----------------------------------------------------------------------
 2) SQL Command Types
 
 SQL commands are divided into 5 categories:
@@ -61,4 +61,423 @@ SQL commands are divided into 5 categories:
 
         GRANT
         REVOKE
+
+----------------------------------------------------------------------
+3). SQL Data Types
+
+Common SQL data types include:
+
+    Numeric
+
+     INT
+     FLOAT
+     DOUBLE
+     DECIMAL
+
+    String
+
+     CHAR
+     VARCHAR
+     TEXT
+
+    Date & Time
+
+     DATE
+     TIME
+     DATETIME
+     TIMESTAMP
+
+    Other
+
+     BOOLEAN
+     BLOB
+
+----------------------------------------------------------------------
+4) Creating Databases & Tables
+
+Create Database
+
+    sql
+    CREATE DATABASE company;
+
+Create Table
+
+    sql
+    CREATE TABLE employees (
+        id INT PRIMARY KEY,
+        name VARCHAR(50),
+        salary DECIMAL(10,2),
+        joining_date DATE
+    );
+
+----------------------------------------------------------------------
+5) SELECT Statement (Most Important)
+
+Basic
+
+    sql
+    SELECT  FROM employees;
+
+    Selecting specific columns
+
+    sql
+    SELECT name, salary FROM employees;
+
+
+    Filtering using WHERE
+
+    sql
+    SELECT  FROM employees WHERE salary > 50000;
+
+    Sorting
+
+    sql
+    SELECT  FROM employees ORDER BY salary DESC;
+
+
+    Distinct Values
+
+    sql
+    SELECT DISTINCT department FROM employees;
+
+
+    LIMIT
+
+    sql
+    SELECT  FROM employees LIMIT 5;
+----------------------------------------------------------------------
+6) SQL Operators
+
+ Comparison
+
+    =, !=, <, >, <=, >=
+
+ Logical
+
+    AND, OR, NOT
+
+ Wildcards
+
+    % → multiple characters
+    _ → single character
+
+Example:
+
+    sql
+    SELECT  FROM employees WHERE name LIKE 'A%';
+
+
+----------------------------------------------------------------------
+
+ 7. SQL Functions
+
+ A) Aggregate Functions
+
+Used with GROUP BY
+
+ COUNT()
+ SUM()
+ AVG()
+ MIN()
+ MAX()
+
+Example:
+
+sql
+SELECT department, COUNT() FROM employees GROUP BY department;
+
+
+ B) String Functions
+
+ UPPER(), LOWER()
+ LENGTH()
+ SUBSTRING()
+ CONCAT()
+ REPLACE()
+ TRIM()
+
+Example:
+
+sql
+SELECT UPPER(name) FROM employees;
+
+
+ C) Date Functions
+
+ CURDATE()
+ NOW()
+ DATEDIFF()
+ DATE_ADD()
+ YEAR(), MONTH()
+
+Example:
+
+sql
+SELECT DATEDIFF(NOW(), joining_date) FROM employees;
+
+
+---
+
+ 8. SQL Constraints
+
+ Common constraints:
+
+ PRIMARY KEY → unique + not null
+ FOREIGN KEY → reference to another table
+ UNIQUE → value cannot repeat
+ NOT NULL → cannot be empty
+ CHECK → constraint on values
+ DEFAULT → default value
+
+ Example:
+
+sql
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT CHECK(age > 0),
+    city VARCHAR(50) DEFAULT 'Ahmedabad'
+);
+
+
+---
+
+ 9. Joins (MOST IMPORTANT)
+
+ 1) INNER JOIN
+
+Returns only matching data.
+
+sql
+SELECT e.name, d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.dept_id = d.id;
+
+
+ 2) LEFT JOIN
+
+Returns all from left + matched from right.
+
+sql
+SELECT 
+FROM employees e
+LEFT JOIN departments d
+ON e.dept_id = d.id;
+
+
+ 3) RIGHT JOIN
+
+Opposite of left join.
+
+ 4) FULL OUTER JOIN
+
+Returns all records (MySQL does not support directly).
+
+ 5) SELF JOIN
+
+Table joined with itself.
+
+---
+
+ 10. Subqueries
+
+ 1) Subquery using IN
+
+sql
+SELECT name
+FROM employees
+WHERE dept_id IN (SELECT id FROM departments WHERE location='Delhi');
+
+
+ 2) USING EXISTS
+
+sql
+SELECT name FROM employees e
+WHERE EXISTS (SELECT 1 FROM departments d WHERE e.dept_id=d.id);
+
+
+ 3) Nested Subqueries
+
+Used inside WHERE, FROM, SELECT.
+
+---
+
+ 11. Set Operators
+
+ UNION (removes duplicates)
+ UNION ALL (keeps duplicates)
+ INTERSECT
+ EXCEPT / MINUS
+
+Example:
+
+sql
+SELECT name FROM table1
+UNION
+SELECT name FROM table2;
+
+
+---
+
+ 12. Views
+
+A virtual table based on a query.
+
+ Create View
+
+sql
+CREATE VIEW high_paid AS
+SELECT name, salary FROM employees WHERE salary > 70000;
+
+
+ Use View
+
+sql
+SELECT  FROM high_paid;
+
+
+---
+
+ 13. Indexing
+
+Index makes search faster but slows down INSERT/UPDATE.
+
+ Create index
+
+sql
+CREATE INDEX idx_name ON employees(name);
+
+
+Types:
+
+ Clustered
+ Non-clustered
+ Composite index
+
+---
+
+ 14. Stored Procedures
+
+ Create
+
+sql
+DELIMITER //
+CREATE PROCEDURE getEmployees()
+BEGIN
+    SELECT  FROM employees;
+END //
+DELIMITER ;
+
+
+ Call
+
+sql
+CALL getEmployees();
+
+
+---
+
+ 15. Functions
+
+sql
+CREATE FUNCTION getYear(date_value DATE)
+RETURNS INT
+RETURN YEAR(date_value);
+
+
+---
+
+ 16. Triggers
+
+Automatically runs before or after insert/update/delete.
+
+sql
+CREATE TRIGGER before_insert_emp
+BEFORE INSERT ON employees
+FOR EACH ROW
+SET NEW.salary = IFNULL(NEW.salary, 30000);
+
+
+---
+
+ 17. Transactions & ACID
+
+ ACID Properties:
+
+ Atomicity
+ Consistency
+ Isolation
+ Durability
+
+ Commands
+
+sql
+START TRANSACTION;
+UPDATE employees SET salary=salary+5000 WHERE id=1;
+COMMIT;
+
+
+or
+
+sql
+ROLLBACK;
+
+
+---
+
+ 18. Normalization
+
+Process of organizing data.
+
+ Forms:
+
+ 1NF – Atomic values
+ 2NF – No partial dependency
+ 3NF – No transitive dependency
+ BCNF – More strict form of 3NF
+
+---
+
+ 19. Advanced SQL Topics
+
+ Window Functions
+
+ ROW_NUMBER()
+ RANK(), DENSE_RANK()
+ LAG(), LEAD()
+
+Example:
+
+sql
+SELECT name, salary,
+ROW_NUMBER() OVER(ORDER BY salary DESC)
+FROM employees;
+
+
+ CTE (Common Table Expressions)
+
+sql
+WITH top_salaries AS (
+    SELECT  FROM employees WHERE salary > 80000
+)
+SELECT  FROM top_salaries;
+
+
+ Recursive CTE
+
+Used for hierarchical data.
+
+---
+
+ 20. Real-World SQL Topics
+
+ Pagination (LIMIT, OFFSET)
+ Search functionality
+ Bulk insert
+ Backup & Restore
+ Query Optimization
+ Execution Plan
+
+---
 
